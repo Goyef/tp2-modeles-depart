@@ -9,9 +9,9 @@ class Categorie(models.Model):
 
 class Materiel(models.Model):
  class Etat(models.TextChoices):
-  EN_SERVICE = "en_service", "En service"
-  MAINTENANCE = "maintenance", "En maintenance"
-  RETIRE = "retire", "Retiré"
+  EN_SERVICE = "En service"
+  MAINTENANCE = "En maintenance"
+  RETIRE = "Retiré"
 
  reference = models.CharField(
   max_length=8,
@@ -25,7 +25,10 @@ class Materiel(models.Model):
   on_delete=models.PROTECT,
   related_name="materiels",
  )
- etat = models.CharField(choices=Etat, default="en_service",
+ etat = models.CharField(
+  max_length=14,
+  choices=Etat.choices,
+  default=Etat.EN_SERVICE,
  )
 
  class Meta:
@@ -37,5 +40,5 @@ class Materiel(models.Model):
  def get_absolute_url(self):
   return reverse(
    "reservations:materiel",
-   kwargs={"reference": self.reference},
+   args={"reference": self.reference},
   )
