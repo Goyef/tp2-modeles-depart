@@ -16,12 +16,12 @@ Suppression de tous les éléments liés
 
 ## Question 3
 
-
+Juste le catalogue et sinon le views dans reservations si ça marchait, cohérent avec les migrations faites
 ## Question 4
-
+2 sur 9 passé, j'ai pas fini le B
 
 ## Question 5
-
+sur le return
 
 ## Question 6
 

@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.core.validators import RegexValidator
 from django.db import models
 from django.urls import reverse
@@ -7,7 +8,17 @@ class Categorie(models.Model):
  nom = models.CharField(max_length=60, unique=True)
  slug = models.SlugField(unique=True)
 
+
+class MaterielQuerySet(models.QuerySet):
+    def libres(self, debut, fin):
+        reservations = Reservation.objects.actives().chevauchant(debut, fin)
+        return self(
+    
+        )
+
 class Materiel(models.Model):
+ objects = MaterielQuerySet.as_manager()
+
  class Etat(models.TextChoices):
   EN_SERVICE = "En service"
   MAINTENANCE = "En maintenance"
@@ -30,7 +41,7 @@ class Materiel(models.Model):
   choices=Etat.choices,
   default=Etat.EN_SERVICE,
  )
- 
+
  class Meta:
   ordering = ("nom", "reference")
 
@@ -42,3 +53,54 @@ class Materiel(models.Model):
    "reservations:materiel",
    kwargs={"reference": self.reference},
   )
+
+
+class ReservationQuerySet(models.QuerySet):
+    def actives(self):
+        return self.filter(
+            statut__in=(
+                Reservation.Statut.EN_ATTENTE,
+                Reservation.Statut.VALIDEE,
+            )
+        )
+
+    def chevauchant(self, debut, fin):
+        return self.filter(debut__lte=fin, fin__gte=debut)
+
+
+class Reservation(models.Model):
+ objects = ReservationQuerySet.as_manager()
+
+ class Statut(models.TextChoices):
+  EN_ATTENTE = "en_attente"
+  VALIDEE = "validee"
+  REFUSEE = "refusee"
+  ANNULEE = "annulee"
+
+ materiel = models.ForeignKey(
+  Materiel,
+  on_delete=models.PROTECT,
+  related_name="reservations",
+ )
+ emprunteur = models.ForeignKey(
+  settings.AUTH_USER_MODEL,
+  on_delete=models.CASCADE,
+  related_name="reservations",
+ )
+ debut = models.DateField()
+ fin = models.DateField()
+ motif = models.CharField(max_length=200)
+ statut = models.CharField(
+  max_length=10,
+  choices=Statut.choices,
+  default=Statut.EN_ATTENTE,
+ )
+ creee_le = models.DateTimeField(auto_now_add=True)
+
+ class Meta:
+  constraints = [
+   models.CheckConstraint(
+    condition=models.Q(fin__gte=models.F("debut")),
+    name="reservation_fin_gte_debut",
+   ),
+  ]

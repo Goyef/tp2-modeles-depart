@@ -22,7 +22,7 @@ def filtrer(*, texte: str = "", categorie: str = "") -> QuerySet[Materiel]:
     Le texte est cherché dans le nom et dans la référence, sans tenir compte des
     majuscules ni des espaces autour. Un critère vide est ignoré.
     """
-    materiels = Materiel.objects.select_related("categorie")
+    materiels = Materiel.objects
     texte = texte.strip()
     if texte:
         materiels = materiels.filter(
