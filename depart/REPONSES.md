@@ -24,13 +24,15 @@ Juste le catalogue et sinon le views dans reservations si ça marchait, cohéren
 sur le return
 
 ## Question 6
-
+Pour avoir une gestion des erreurs plus rapides 
 
 ## Question 7
-
+Pour moi il peut 
 
 ## Question 8
 
+. L'administration remplace-t-elle le site pour les étudiants qui réservent ? Pour qui est-elle faite ?
+Non elle est faite pour les commerçants
 
 ## Question 9
 

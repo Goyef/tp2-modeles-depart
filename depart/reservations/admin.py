@@ -1,1 +1,21 @@
-# À vous : l'administration (partie D).
+from django.contrib import admin
+
+from .models import Categorie, Materiel, Reservation
+
+
+@admin.register(Categorie)
+class CategorieAdmin(admin.ModelAdmin):
+    list_display = ("nom", "slug")
+
+
+@admin.register(Materiel)
+class MaterielAdmin(admin.ModelAdmin):
+    list_display = ("reference", "nom", "categorie", "etat")
+    list_filter = ("etat",)
+    search_fields = ("reference", "nom")
+    list_select_related = ("categorie",)
+
+
+@admin.register(Reservation)
+class ReservationAdmin(admin.ModelAdmin):
+    list_display = ("materiel", "emprunteur", "debut", "fin", "statut")
