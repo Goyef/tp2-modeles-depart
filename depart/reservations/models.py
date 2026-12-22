@@ -30,7 +30,7 @@ class Materiel(models.Model):
   choices=Etat.choices,
   default=Etat.EN_SERVICE,
  )
-
+ 
  class Meta:
   ordering = ("nom", "reference")
 
@@ -40,5 +40,5 @@ class Materiel(models.Model):
  def get_absolute_url(self):
   return reverse(
    "reservations:materiel",
-   args={"reference": self.reference},
+   kwargs={"reference": self.reference},
   )
